@@ -26,17 +26,33 @@ You need the following before starting:
 
 | Requirement | Purpose |
 |-------------|---------|
-| [Claude Code](https://claude.ai/code) | Runs the agents |
+| Claude Code | Runs the agents |
 | Salesforce MCP | Deploys metadata to your org |
 | GitHub MCP | Creates branches, pushes code, opens PRs |
 | Salesforce DX project | Your project must have `sfdx-project.json` |
 | Git initialized | Your project must be a Git repo with a GitHub remote |
 | Dev Hub enabled | Required for scratch org creation during deployment validation |
 
-**Connect MCP servers in Claude Code:** Settings → MCP Servers → add Salesforce MCP and GitHub MCP.
+### How to run Claude Code in VS Code
+
+You have two options — both work identically with sf-agents:
+
+**Option 1 — VS Code Extension (recommended)**
+
+- Open VS Code → Extensions (`Cmd+Shift+X` on Mac / `Ctrl+Shift+X` on Windows)
+- Search **"Claude Code"** → Install the extension by Anthropic
+- A Claude Code panel opens in your sidebar — no terminal needed
+- MCP servers are configured through the extension settings
+
+**Option 2 — Integrated terminal**
+```bash
+npm install -g @anthropic-ai/claude-code
+claude
+```
+
+**Connect MCP servers:** Claude Code Settings → MCP Servers → add Salesforce MCP and GitHub MCP.
 
 GitHub MCP is required — the design agent uses it to create the feature branch before any work begins.
-
 ### Why scratch orgs?
 
 Before deploying to your target org, the devops agent spins up a **fresh scratch org**, deploys everything there, and runs all tests in complete isolation. If anything fails, the scratch org is deleted and your target org is never touched.
@@ -111,7 +127,7 @@ The setup script automatically adds the right entries to your `.gitignore` so yo
 
 ## How to use it
 
-Open Claude Code in your project and describe what you want to build:
+Open Claude Code in your project — either via the VS Code extension sidebar or by running `claude` in the VS Code integrated terminal — and describe what you want to build:
 
 ```
 Create a Feedback__c object with a Rating picklist and a trigger 
